@@ -1,0 +1,721 @@
+{
+  "schema": "causal003-summary/1",
+  "environment": {
+    "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "processor": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "protocol": {
+    "timing": "apply + select + read + both traces, build separate; build_plus_replay is estimated from sampled build median + sum step timings, not continuous wall time",
+    "memory": "tracemalloc peak, shared graph and operations excluded, not RSS",
+    "synthetic": true,
+    "dormant_limit": 8,
+    "square_threshold_bits": 4096,
+    "default_promotion": false
+  },
+  "raw_sha256": "c061cd45806d82ee6af48f07f0f33cde57f04077b44740e05ace7fccb5a9786f",
+  "cases": {
+    "stable16": {
+      "bits": 16,
+      "steps": 120,
+      "routes": {
+        "eager": {
+          "median_ns": 3650.5,
+          "p95_ns": 4716,
+          "p99_ns": 28963,
+          "peak_traced_bytes": 17496,
+          "build_median_ns": 14521.5,
+          "build_plus_replay_ns": 527931.0,
+          "evaluated": 352,
+          "squares": 0,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "active_only": {
+          "median_ns": 4732.0,
+          "p95_ns": 6800,
+          "p99_ns": 28372,
+          "peak_traced_bytes": 17296,
+          "build_median_ns": 9194.0,
+          "build_plus_replay_ns": 632663.0,
+          "evaluated": 535,
+          "squares": 177,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "lazy_dirty": {
+          "median_ns": 5878.5,
+          "p95_ns": 8021,
+          "p99_ns": 15483,
+          "peak_traced_bytes": 23576,
+          "build_median_ns": 10194.5,
+          "build_plus_replay_ns": 696594.0,
+          "evaluated": 361,
+          "squares": 9,
+          "reused": 174,
+          "invalidated": 343
+        },
+        "causal": {
+          "median_ns": 4977.5,
+          "p95_ns": 6720,
+          "p99_ns": 23754,
+          "peak_traced_bytes": 26088,
+          "build_median_ns": 9008.5,
+          "build_plus_replay_ns": 653832.5,
+          "evaluated": 361,
+          "squares": 9,
+          "reused": 174,
+          "invalidated": 0
+        },
+        "stamp_all": {
+          "median_ns": 5032.5,
+          "p95_ns": 7260,
+          "p99_ns": 12459,
+          "peak_traced_bytes": 17160,
+          "build_median_ns": 9439.0,
+          "build_plus_replay_ns": 644021.0,
+          "evaluated": 361,
+          "squares": 9,
+          "reused": 174,
+          "invalidated": 0
+        },
+        "stamp_bounded": {
+          "median_ns": 5868.5,
+          "p95_ns": 8102,
+          "p99_ns": 31796,
+          "peak_traced_bytes": 18440,
+          "build_median_ns": 9659.5,
+          "build_plus_replay_ns": 776746.0,
+          "evaluated": 535,
+          "squares": 177,
+          "reused": 0,
+          "invalidated": 0
+        }
+      }
+    },
+    "stable512": {
+      "bits": 512,
+      "steps": 120,
+      "routes": {
+        "eager": {
+          "median_ns": 3605.5,
+          "p95_ns": 5168,
+          "p99_ns": 21972,
+          "peak_traced_bytes": 21088,
+          "build_median_ns": 16924.5,
+          "build_plus_replay_ns": 519318.5,
+          "evaluated": 354,
+          "squares": 0,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "active_only": {
+          "median_ns": 4957.0,
+          "p95_ns": 7040,
+          "p99_ns": 8903,
+          "peak_traced_bytes": 18040,
+          "build_median_ns": 8953.0,
+          "build_plus_replay_ns": 567233.0,
+          "evaluated": 535,
+          "squares": 177,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "lazy_dirty": {
+          "median_ns": 5983.5,
+          "p95_ns": 9735,
+          "p99_ns": 20029,
+          "peak_traced_bytes": 24952,
+          "build_median_ns": 10510.5,
+          "build_plus_replay_ns": 845607.5,
+          "evaluated": 364,
+          "squares": 9,
+          "reused": 171,
+          "invalidated": 346
+        },
+        "causal": {
+          "median_ns": 5032.0,
+          "p95_ns": 7701,
+          "p99_ns": 15383,
+          "peak_traced_bytes": 27504,
+          "build_median_ns": 9193.0,
+          "build_plus_replay_ns": 676610.0,
+          "evaluated": 364,
+          "squares": 9,
+          "reused": 171,
+          "invalidated": 0
+        },
+        "stamp_all": {
+          "median_ns": 5072.5,
+          "p95_ns": 8472,
+          "p99_ns": 10725,
+          "peak_traced_bytes": 18576,
+          "build_median_ns": 9819.0,
+          "build_plus_replay_ns": 628436.0,
+          "evaluated": 364,
+          "squares": 9,
+          "reused": 171,
+          "invalidated": 0
+        },
+        "stamp_bounded": {
+          "median_ns": 6134.0,
+          "p95_ns": 8612,
+          "p99_ns": 19830,
+          "peak_traced_bytes": 19044,
+          "build_median_ns": 10020.0,
+          "build_plus_replay_ns": 760042.0,
+          "evaluated": 535,
+          "squares": 177,
+          "reused": 0,
+          "invalidated": 0
+        }
+      }
+    },
+    "stable4096": {
+      "bits": 4096,
+      "steps": 120,
+      "routes": {
+        "eager": {
+          "median_ns": 4126.0,
+          "p95_ns": 5708,
+          "p99_ns": 23134,
+          "peak_traced_bytes": 45892,
+          "build_median_ns": 91184.5,
+          "build_plus_replay_ns": 655667.0,
+          "evaluated": 346,
+          "squares": 0,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "active_only": {
+          "median_ns": 8707.5,
+          "p95_ns": 12568,
+          "p99_ns": 14161,
+          "peak_traced_bytes": 22808,
+          "build_median_ns": 16374.5,
+          "build_plus_replay_ns": 1008572.0,
+          "evaluated": 532,
+          "squares": 177,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "lazy_dirty": {
+          "median_ns": 6389.5,
+          "p95_ns": 9604,
+          "p99_ns": 25287,
+          "peak_traced_bytes": 34272,
+          "build_median_ns": 17520.5,
+          "build_plus_replay_ns": 844811.5,
+          "evaluated": 355,
+          "squares": 9,
+          "reused": 177,
+          "invalidated": 337
+        },
+        "causal": {
+          "median_ns": 5398.0,
+          "p95_ns": 6920,
+          "p99_ns": 16083,
+          "peak_traced_bytes": 36992,
+          "build_median_ns": 16364.0,
+          "build_plus_replay_ns": 690991.5,
+          "evaluated": 355,
+          "squares": 9,
+          "reused": 177,
+          "invalidated": 0
+        },
+        "stamp_all": {
+          "median_ns": 5538.0,
+          "p95_ns": 9924,
+          "p99_ns": 17045,
+          "peak_traced_bytes": 28116,
+          "build_median_ns": 17250.5,
+          "build_plus_replay_ns": 754774.0,
+          "evaluated": 355,
+          "squares": 9,
+          "reused": 177,
+          "invalidated": 0
+        },
+        "stamp_bounded": {
+          "median_ns": 6104.0,
+          "p95_ns": 8282,
+          "p99_ns": 18667,
+          "peak_traced_bytes": 26160,
+          "build_median_ns": 16930.0,
+          "build_plus_replay_ns": 745366.0,
+          "evaluated": 364,
+          "squares": 9,
+          "reused": 168,
+          "invalidated": 0
+        }
+      }
+    },
+    "stable32768": {
+      "bits": 32768,
+      "steps": 120,
+      "routes": {
+        "eager": {
+          "median_ns": 7421.0,
+          "p95_ns": 10375,
+          "p99_ns": 56673,
+          "peak_traced_bytes": 244684,
+          "build_median_ns": 2363174.0,
+          "build_plus_replay_ns": 3399957.5,
+          "evaluated": 351,
+          "squares": 0,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "active_only": {
+          "median_ns": 25387.5,
+          "p95_ns": 223028,
+          "p99_ns": 283516,
+          "peak_traced_bytes": 66276,
+          "build_median_ns": 197435.0,
+          "build_plus_replay_ns": 12590366.5,
+          "evaluated": 532,
+          "squares": 177,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "lazy_dirty": {
+          "median_ns": 10415.5,
+          "p95_ns": 21041,
+          "p99_ns": 192383,
+          "peak_traced_bytes": 110836,
+          "build_median_ns": 207815.5,
+          "build_plus_replay_ns": 2046802.5,
+          "evaluated": 360,
+          "squares": 9,
+          "reused": 172,
+          "invalidated": 342
+        },
+        "causal": {
+          "median_ns": 8883.0,
+          "p95_ns": 11958,
+          "p99_ns": 197430,
+          "peak_traced_bytes": 113500,
+          "build_median_ns": 188316.5,
+          "build_plus_replay_ns": 1924886.0,
+          "evaluated": 360,
+          "squares": 9,
+          "reused": 172,
+          "invalidated": 0
+        },
+        "stamp_all": {
+          "median_ns": 8914.0,
+          "p95_ns": 12909,
+          "p99_ns": 189749,
+          "peak_traced_bytes": 104572,
+          "build_median_ns": 201511.5,
+          "build_plus_replay_ns": 1852807.0,
+          "evaluated": 360,
+          "squares": 9,
+          "reused": 172,
+          "invalidated": 0
+        },
+        "stamp_bounded": {
+          "median_ns": 8878.5,
+          "p95_ns": 13249,
+          "p99_ns": 199093,
+          "peak_traced_bytes": 79684,
+          "build_median_ns": 189007.5,
+          "build_plus_replay_ns": 1884789.0,
+          "evaluated": 364,
+          "squares": 9,
+          "reused": 168,
+          "invalidated": 0
+        }
+      }
+    },
+    "stable65536": {
+      "bits": 65536,
+      "steps": 120,
+      "routes": {
+        "eager": {
+          "median_ns": 10946.0,
+          "p95_ns": 13980,
+          "p99_ns": 54671,
+          "peak_traced_bytes": 471880,
+          "build_median_ns": 6960698.5,
+          "build_plus_replay_ns": 8395537.0,
+          "evaluated": 347,
+          "squares": 0,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "active_only": {
+          "median_ns": 19924.0,
+          "p95_ns": 620683,
+          "p99_ns": 675312,
+          "peak_traced_bytes": 118792,
+          "build_median_ns": 573983.5,
+          "build_plus_replay_ns": 35783756.5,
+          "evaluated": 528,
+          "squares": 177,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "lazy_dirty": {
+          "median_ns": 13816.0,
+          "p95_ns": 24666,
+          "p99_ns": 584789,
+          "peak_traced_bytes": 198164,
+          "build_median_ns": 579847.0,
+          "build_plus_replay_ns": 4244647.5,
+          "evaluated": 357,
+          "squares": 9,
+          "reused": 171,
+          "invalidated": 339
+        },
+        "causal": {
+          "median_ns": 12473.0,
+          "p95_ns": 18437,
+          "p99_ns": 564269,
+          "peak_traced_bytes": 200776,
+          "build_median_ns": 574008.5,
+          "build_plus_replay_ns": 3772058.5,
+          "evaluated": 357,
+          "squares": 9,
+          "reused": 171,
+          "invalidated": 0
+        },
+        "stamp_all": {
+          "median_ns": 12488.0,
+          "p95_ns": 16584,
+          "p99_ns": 590447,
+          "peak_traced_bytes": 191960,
+          "build_median_ns": 566282.0,
+          "build_plus_replay_ns": 3830532.0,
+          "evaluated": 357,
+          "squares": 9,
+          "reused": 171,
+          "invalidated": 0
+        },
+        "stamp_bounded": {
+          "median_ns": 12228.0,
+          "p95_ns": 16634,
+          "p99_ns": 577199,
+          "peak_traced_bytes": 146196,
+          "build_median_ns": 570588.0,
+          "build_plus_replay_ns": 3906015.0,
+          "evaluated": 360,
+          "squares": 9,
+          "reused": 168,
+          "invalidated": 0
+        }
+      }
+    },
+    "stale32768": {
+      "bits": 32768,
+      "steps": 120,
+      "routes": {
+        "eager": {
+          "median_ns": 193854.5,
+          "p95_ns": 255937,
+          "p99_ns": 314122,
+          "peak_traced_bytes": 258812,
+          "build_median_ns": 2285699.0,
+          "build_plus_replay_ns": 26973287.0,
+          "evaluated": 1070,
+          "squares": 360,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "active_only": {
+          "median_ns": 23129.0,
+          "p95_ns": 225511,
+          "p99_ns": 250909,
+          "peak_traced_bytes": 66276,
+          "build_median_ns": 197765.5,
+          "build_plus_replay_ns": 13229190.0,
+          "evaluated": 531,
+          "squares": 177,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "lazy_dirty": {
+          "median_ns": 28291.5,
+          "p95_ns": 220394,
+          "p99_ns": 255125,
+          "peak_traced_bytes": 270340,
+          "build_median_ns": 201801.5,
+          "build_plus_replay_ns": 12640539.0,
+          "evaluated": 531,
+          "squares": 177,
+          "reused": 0,
+          "invalidated": 483
+        },
+        "causal": {
+          "median_ns": 26824.5,
+          "p95_ns": 218321,
+          "p99_ns": 439385,
+          "peak_traced_bytes": 269628,
+          "build_median_ns": 188827.0,
+          "build_plus_replay_ns": 13221140.0,
+          "evaluated": 531,
+          "squares": 177,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "stamp_all": {
+          "median_ns": 14932.0,
+          "p95_ns": 229216,
+          "p99_ns": 261775,
+          "peak_traced_bytes": 262256,
+          "build_median_ns": 202863.0,
+          "build_plus_replay_ns": 12656844.5,
+          "evaluated": 531,
+          "squares": 177,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "stamp_bounded": {
+          "median_ns": 16539.5,
+          "p95_ns": 219803,
+          "p99_ns": 272640,
+          "peak_traced_bytes": 140476,
+          "build_median_ns": 189728.5,
+          "build_plus_replay_ns": 12433884.5,
+          "evaluated": 531,
+          "squares": 177,
+          "reused": 0,
+          "invalidated": 0
+        }
+      }
+    },
+    "layered32768": {
+      "bits": 32768,
+      "steps": 120,
+      "routes": {
+        "eager": {
+          "median_ns": 187585.5,
+          "p95_ns": 246052,
+          "p99_ns": 313711,
+          "peak_traced_bytes": 313748,
+          "build_median_ns": 2410197.0,
+          "build_plus_replay_ns": 26042127.0,
+          "evaluated": 1053,
+          "squares": 351,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "active_only": {
+          "median_ns": 186399.0,
+          "p95_ns": 243739,
+          "p99_ns": 331397,
+          "peak_traced_bytes": 76540,
+          "build_median_ns": 204049.5,
+          "build_plus_replay_ns": 23377526.0,
+          "evaluated": 1065,
+          "squares": 355,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "lazy_dirty": {
+          "median_ns": 193409.0,
+          "p95_ns": 270557,
+          "p99_ns": 330776,
+          "peak_traced_bytes": 156484,
+          "build_median_ns": 199042.5,
+          "build_plus_replay_ns": 25212821.5,
+          "evaluated": 1053,
+          "squares": 351,
+          "reused": 12,
+          "invalidated": 1026
+        },
+        "causal": {
+          "median_ns": 188952.5,
+          "p95_ns": 240294,
+          "p99_ns": 301833,
+          "peak_traced_bytes": 156508,
+          "build_median_ns": 192763.5,
+          "build_plus_replay_ns": 23608740.5,
+          "evaluated": 1053,
+          "squares": 351,
+          "reused": 12,
+          "invalidated": 0
+        },
+        "stamp_all": {
+          "median_ns": 189729.0,
+          "p95_ns": 270337,
+          "p99_ns": 362342,
+          "peak_traced_bytes": 138644,
+          "build_median_ns": 198566.5,
+          "build_plus_replay_ns": 23992753.5,
+          "evaluated": 1053,
+          "squares": 351,
+          "reused": 12,
+          "invalidated": 0
+        },
+        "stamp_bounded": {
+          "median_ns": 190815.5,
+          "p95_ns": 260463,
+          "p99_ns": 305700,
+          "peak_traced_bytes": 104644,
+          "build_median_ns": 210149.0,
+          "build_plus_replay_ns": 24418237.0,
+          "evaluated": 1065,
+          "squares": 355,
+          "reused": 0,
+          "invalidated": 0
+        }
+      }
+    },
+    "dense4096": {
+      "bits": 4096,
+      "steps": 120,
+      "routes": {
+        "eager": {
+          "median_ns": 97994.0,
+          "p95_ns": 135148,
+          "p99_ns": 213684,
+          "peak_traced_bytes": 56160,
+          "build_median_ns": 90613.5,
+          "build_plus_replay_ns": 12742356.5,
+          "evaluated": 8640,
+          "squares": 4320,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "active_only": {
+          "median_ns": 85941.0,
+          "p95_ns": 116561,
+          "p99_ns": 149199,
+          "peak_traced_bytes": 52048,
+          "build_median_ns": 16369.5,
+          "build_plus_replay_ns": 10416038.5,
+          "evaluated": 6834,
+          "squares": 3417,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "lazy_dirty": {
+          "median_ns": 95350.0,
+          "p95_ns": 125444,
+          "p99_ns": 166755,
+          "peak_traced_bytes": 176552,
+          "build_median_ns": 17260.5,
+          "build_plus_replay_ns": 11541046.5,
+          "evaluated": 6834,
+          "squares": 3417,
+          "reused": 0,
+          "invalidated": 6786
+        },
+        "causal": {
+          "median_ns": 92225.5,
+          "p95_ns": 107407,
+          "p99_ns": 139335,
+          "peak_traced_bytes": 175448,
+          "build_median_ns": 15798.5,
+          "build_plus_replay_ns": 10849255.5,
+          "evaluated": 6834,
+          "squares": 3417,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "stamp_all": {
+          "median_ns": 94163.5,
+          "p95_ns": 110653,
+          "p99_ns": 159945,
+          "peak_traced_bytes": 59416,
+          "build_median_ns": 16449.0,
+          "build_plus_replay_ns": 11165190.0,
+          "evaluated": 6834,
+          "squares": 3417,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "stamp_bounded": {
+          "median_ns": 94844.5,
+          "p95_ns": 112826,
+          "p99_ns": 215877,
+          "peak_traced_bytes": 58736,
+          "build_median_ns": 16639.5,
+          "build_plus_replay_ns": 11434404.0,
+          "evaluated": 6834,
+          "squares": 3417,
+          "reused": 0,
+          "invalidated": 0
+        }
+      }
+    },
+    "cold32768": {
+      "bits": 32768,
+      "steps": 120,
+      "routes": {
+        "eager": {
+          "median_ns": 185668.0,
+          "p95_ns": 257829,
+          "p99_ns": 307772,
+          "peak_traced_bytes": 258748,
+          "build_median_ns": 2292254.0,
+          "build_plus_replay_ns": 26062163.5,
+          "evaluated": 720,
+          "squares": 360,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "active_only": {
+          "median_ns": 187490.5,
+          "p95_ns": 279370,
+          "p99_ns": 433728,
+          "peak_traced_bytes": 66240,
+          "build_median_ns": 198386.5,
+          "build_plus_replay_ns": 24883681.0,
+          "evaluated": 720,
+          "squares": 360,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "lazy_dirty": {
+          "median_ns": 189664.0,
+          "p95_ns": 264659,
+          "p99_ns": 417253,
+          "peak_traced_bytes": 272720,
+          "build_median_ns": 206679.0,
+          "build_plus_replay_ns": 25323437.5,
+          "evaluated": 720,
+          "squares": 360,
+          "reused": 0,
+          "invalidated": 654
+        },
+        "causal": {
+          "median_ns": 187806.0,
+          "p95_ns": 272280,
+          "p99_ns": 381200,
+          "peak_traced_bytes": 272684,
+          "build_median_ns": 192964.0,
+          "build_plus_replay_ns": 23975232.0,
+          "evaluated": 720,
+          "squares": 360,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "stamp_all": {
+          "median_ns": 188998.0,
+          "p95_ns": 282885,
+          "p99_ns": 351126,
+          "peak_traced_bytes": 262364,
+          "build_median_ns": 189303.0,
+          "build_plus_replay_ns": 24856286.0,
+          "evaluated": 720,
+          "squares": 360,
+          "reused": 0,
+          "invalidated": 0
+        },
+        "stamp_bounded": {
+          "median_ns": 190069.5,
+          "p95_ns": 283727,
+          "p99_ns": 402692,
+          "peak_traced_bytes": 140664,
+          "build_median_ns": 187210.0,
+          "build_plus_replay_ns": 25015897.0,
+          "evaluated": 720,
+          "squares": 360,
+          "reused": 0,
+          "invalidated": 0
+        }
+      }
+    }
+  }
+}
